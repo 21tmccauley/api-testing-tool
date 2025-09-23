@@ -1,78 +1,98 @@
-/* Reset and base styles */
+/* ==========================================================================
+   API Testing Tool - Modern CSS Styling
+   ========================================================================== */
+
+/* CSS Reset - Modern approach to normalize browser differences */
+/* Universal selector resets default margins, padding, and box model */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin: 0;           /* Remove default margins */
+  padding: 0;          /* Remove default padding */
+  box-sizing: border-box; /* Include padding and border in element's total width/height */
 }
 
+/* Body Styles - Global typography and background */
 body {
+  /* Modern font stack - system fonts for better performance and native feel */
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
+  
+  /* Font smoothing for better text rendering on different devices */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  
+  /* Beautiful gradient background using CSS gradients */
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
+  min-height: 100vh; /* Ensure full viewport height */
 }
 
+/* Main App Container - Full height layout with padding */
 .app {
-  min-height: 100vh;
-  padding: 20px;
+  min-height: 100vh;  /* Full viewport height */
+  padding: 20px;      /* Spacing around the entire app */
 }
 
+/* Header Section - Centered title and description */
 .app-header {
-  text-align: center;
-  margin-bottom: 30px;
-  color: white;
+  text-align: center;    /* Center align all text */
+  margin-bottom: 30px;   /* Space below header */
+  color: white;          /* White text on gradient background */
 }
 
+/* Main heading - Large, bold title */
 .app-header h1 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 10px;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  font-size: 2.5rem;     /* Large font size (responsive) */
+  font-weight: 700;      /* Bold weight */
+  margin-bottom: 10px;   /* Space below title */
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); /* Subtle shadow for depth */
 }
 
+/* Subtitle - Smaller, slightly transparent */
 .app-header p {
-  font-size: 1.1rem;
-  opacity: 0.9;
+  font-size: 1.1rem;     /* Slightly larger than body text */
+  opacity: 0.9;          /* Slightly transparent for hierarchy */
 }
 
+/* Main Layout - CSS Grid for responsive two-column layout */
 .main-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  max-width: 1400px;
-  margin: 0 auto;
+  display: grid;                    /* CSS Grid layout */
+  grid-template-columns: 1fr 1fr;   /* Two equal columns */
+  gap: 20px;                        /* Space between grid items */
+  max-width: 1400px;                /* Maximum width for large screens */
+  margin: 0 auto;                   /* Center the container */
 }
 
+/* Panel Styling - Both request and response panels share these styles */
 .request-panel,
 .response-panel {
-  background: white;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10px);
+  background: white;                                    /* White background */
+  border-radius: 12px;                                  /* Rounded corners */
+  padding: 24px;                                        /* Internal spacing */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);         /* Subtle shadow for depth */
+  backdrop-filter: blur(10px);                          /* Modern blur effect */
 }
 
+/* Form Layout - Flexbox for vertical form arrangement */
 .request-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: flex;           /* Flexbox layout */
+  flex-direction: column;  /* Stack items vertically */
+  gap: 20px;              /* Space between form groups */
 }
 
+/* Form Group - Individual input container */
 .form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: flex;           /* Flexbox for label and input */
+  flex-direction: column;  /* Stack vertically */
+  gap: 8px;               /* Small gap between label and input */
 }
 
+/* Form Labels - Styled for better UX */
 .form-group label {
-  font-weight: 600;
-  color: #374151;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-weight: 600;        /* Semi-bold weight */
+  color: #374151;         /* Dark gray color */
+  font-size: 0.9rem;      /* Slightly smaller than body text */
+  text-transform: uppercase; /* All caps for consistency */
+  letter-spacing: 0.5px;   /* Increased letter spacing */
 }
 
 .form-group input,
@@ -323,74 +343,86 @@ body {
   font-weight: 600;
 }
 
-/* Responsive design */
+/* ==========================================================================
+   RESPONSIVE DESIGN - Mobile-First Approach
+   ========================================================================== */
+
+/* Tablet and smaller screens - Stack panels vertically */
 @media (max-width: 1024px) {
   .main-container {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: 1fr;  /* Single column layout */
+    gap: 16px;                   /* Reduced gap for smaller screens */
   }
 }
 
+/* Mobile screens - Optimize for touch and small screens */
 @media (max-width: 768px) {
   .app {
-    padding: 16px;
+    padding: 16px;               /* Reduced padding for mobile */
   }
   
   .app-header h1 {
-    font-size: 2rem;
+    font-size: 2rem;             /* Smaller title for mobile */
   }
   
   .request-panel,
   .response-panel {
-    padding: 16px;
+    padding: 16px;               /* Reduced panel padding */
   }
   
   .button-group {
-    flex-direction: column;
+    flex-direction: column;      /* Stack buttons vertically on mobile */
   }
   
   .response-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    flex-direction: column;      /* Stack response header elements */
+    align-items: flex-start;     /* Left align for better mobile UX */
+    gap: 8px;                   /* Reduced gap */
   }
   
   .response-meta {
-    flex-wrap: wrap;
+    flex-wrap: wrap;             /* Allow meta elements to wrap */
   }
   
   .history-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    flex-direction: column;      /* Stack history item elements */
+    align-items: flex-start;     /* Left align */
+    gap: 8px;                   /* Reduced gap */
   }
   
   .history-url {
-    white-space: normal;
-    overflow: visible;
-    text-overflow: initial;
+    white-space: normal;         /* Allow URL text to wrap */
+    overflow: visible;           /* Show full text */
+    text-overflow: initial;      /* Remove ellipsis */
   }
 }
 
-/* Scrollbar styling */
+/* ==========================================================================
+   CUSTOM SCROLLBAR STYLING - WebKit Browsers Only
+   ========================================================================== */
+
+/* Custom scrollbar width for response text and history list */
 .response-text::-webkit-scrollbar,
 .history-list::-webkit-scrollbar {
-  width: 6px;
+  width: 6px;  /* Thin scrollbar for better UX */
 }
 
+/* Scrollbar track (background) */
 .response-text::-webkit-scrollbar-track,
 .history-list::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 3px;
+  background: #f1f1f1;  /* Light gray track */
+  border-radius: 3px;   /* Rounded corners */
 }
 
+/* Scrollbar thumb (the draggable part) */
 .response-text::-webkit-scrollbar-thumb,
 .history-list::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
-  border-radius: 3px;
+  background: #c1c1c1;  /* Medium gray thumb */
+  border-radius: 3px;   /* Rounded corners */
 }
 
+/* Scrollbar thumb on hover */
 .response-text::-webkit-scrollbar-thumb:hover,
 .history-list::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a8;
+  background: #a8a8a8;  /* Darker gray on hover */
 }
