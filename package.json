@@ -1,36 +1,29 @@
 {
-  "_comment": "Package.json - Node.js project configuration file",
-  "_explanation": "This file defines project metadata, dependencies, and scripts",
-  
-  "name": "my-react-app",           // Project name (used by npm)
-  "private": true,                  // Prevents accidental publishing to npm
-  "version": "0.0.0",              // Semantic version (major.minor.patch)
-  "type": "module",                // Enables ES6 modules (import/export syntax)
-  
+  "name": "my-react-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
   "scripts": {
-    "_comment": "npm scripts - shortcuts for common commands",
-    "dev": "vite",                 // Start development server with HMR
-    "build": "vite build",         // Create production build
-    "lint": "eslint .",            // Run code linting
-    "preview": "vite preview"      // Preview production build locally
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "deploy": "npm run build && gh-pages -d dist"
   },
-  
   "dependencies": {
-    "_comment": "Runtime dependencies - required for the app to run",
-    "react": "^19.1.1",            // React library (latest version)
-    "react-dom": "^19.1.1"         // React DOM rendering
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
   },
-  
   "devDependencies": {
-    "_comment": "Development dependencies - only needed during development",
-    "@eslint/js": "^9.36.0",                    // ESLint JavaScript configuration
-    "@types/react": "^19.1.13",                 // TypeScript types for React
-    "@types/react-dom": "^19.1.9",              // TypeScript types for React DOM
-    "@vitejs/plugin-react": "^5.0.3",           // Vite plugin for React support
-    "eslint": "^9.36.0",                        // JavaScript linter
-    "eslint-plugin-react-hooks": "^5.2.0",     // ESLint rules for React hooks
-    "eslint-plugin-react-refresh": "^0.4.20",  // ESLint plugin for React refresh
-    "globals": "^16.4.0",                       // Global variables for ESLint
-    "vite": "^7.1.7"                            // Vite build tool
+    "@eslint/js": "^9.36.0",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.3",
+    "eslint": "^9.36.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "gh-pages": "^6.2.0",
+    "globals": "^16.4.0",
+    "vite": "^7.1.7"
   }
 }

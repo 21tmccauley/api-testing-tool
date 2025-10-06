@@ -20,4 +20,5 @@ import react from '@vitejs/plugin-react'  // React plugin for JSX transformation
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()], // React plugin enables JSX compilation and HMR for React
+  base: '/api-testing-tool/', // GitHub Pages subdirectory path
 })
